@@ -20,8 +20,8 @@ Build the benchmark JAR twice with different Maven property values (e.g. depende
 run the baseline then the candidate, and compare the candidate results with the baseline ones.
 
 Options:
-  --baseline <prop>=<value>   Maven property override for the baseline build (repeatable)
-  --candidate <prop>=<value>  Maven property override for the candidate build (repeatable)
+  --baseline <prop>=<value>   [Required] Maven property override for the baseline build (repeatable, see example)
+  --candidate <prop>=<value>  [Required] Maven property override for the candidate build (repeatable, see example)
   --output-dir <dir>          Output directory (default: version_comparison/<timestamp>)
   --skip-tests                Skip unit tests when building the JARs
   --pause <seconds>           Cool-down pause between the two runs (default: 30)
@@ -31,6 +31,7 @@ Everything after "--" is passed to the benchmark JAR (benchmark names, --release
 
 Example:
   $(basename "$0") --baseline powsybl-core.version=7.4.0 --candidate powsybl-core.version=7.4.3 \\
+      --baseline powsybl-open-loadflow.version=2.4.0 --candidate powsybl-open-loadflow.version=2.4.1-SNAPSHOT \\
       --skip-tests -- LoadFlowBenchmark -f 1 -wi 1 -i 1
 EOF
 }
@@ -101,9 +102,9 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-[[ ${#BASELINE_PROPS[@]} -gt 0 ]] || die "at least one --baseline property is required"
-[[ ${#CANDIDATE_PROPS[@]} -gt 0 ]] || die "at least one --candidate property is required"
-[[ ${#BENCHMARK_ARGS[@]} -gt 0 ]] || die "no benchmark arguments given after '--'"
+[[ ${#BASELINE_PROPS[@]} -gt 0 ]] || die "at least one --baseline property is required. See '$(basename "$0") --help' for usage."
+[[ ${#CANDIDATE_PROPS[@]} -gt 0 ]] || die "at least one --candidate property is required. See '$(basename "$0") --help' for usage."
+[[ ${#BENCHMARK_ARGS[@]} -gt 0 ]] || die "no benchmark arguments given after '--'. See '$(basename "$0") --help' for usage."
 
 cd "$SCRIPT_DIR"
 
@@ -135,6 +136,9 @@ build_jar() {
 build_jar "baseline" "$OUTPUT_DIR/baseline" "${BASELINE_PROPS[@]}"
 build_jar "candidate" "$OUTPUT_DIR/candidate" "${CANDIDATE_PROPS[@]}"
 
+echo "#################################################################"
+echo "#                        Baseline                               #"
+echo "#################################################################"
 echo "==> Running baseline benchmarks (${BASELINE_PROPS[*]})"
 java -jar "$OUTPUT_DIR/baseline/benchmark.jar" --serde-path "$OUTPUT_DIR/baseline" "${BENCHMARK_ARGS[@]}"
 
@@ -143,6 +147,9 @@ if [[ "$PAUSE" -gt 0 ]]; then
     sleep "$PAUSE"
 fi
 
+echo "#################################################################"
+echo "#                        Candidate                              #"
+echo "#################################################################"
 echo "==> Running candidate benchmarks (${CANDIDATE_PROPS[*]}) compared to baseline"
 java -jar "$OUTPUT_DIR/candidate/benchmark.jar" --serde-path "$OUTPUT_DIR/candidate" -C "$OUTPUT_DIR/baseline" "${BENCHMARK_ARGS[@]}"
 

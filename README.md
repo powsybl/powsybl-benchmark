@@ -203,7 +203,7 @@ results with the baseline ones.
 
 > _The selected versions must be compatible with the benchmark sources, otherwise the build fails._
 
-### Comparing two branches
+### Comparing two branches of powsybl-benchmark
 
 The `compare_branches.sh` script works the same way, but builds the benchmark JAR from two git refs (branches, tags or
 commits) instead of two property values. Each ref is built in a temporary git worktree, so the current checkout and

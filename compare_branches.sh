@@ -21,8 +21,8 @@ candidate, and compare the candidate results with the baseline ones.
 Each ref is built in a temporary git worktree: the current checkout is left untouched.
 
 Options:
-  --baseline <ref>            Git ref used as baseline
-  --candidate <ref>           Git ref compared to the baseline
+  --baseline <ref>            [Required] Git ref used as baseline
+  --candidate <ref>           [Required] Git ref compared to the baseline
   --output-dir <dir>          Output directory (default: version_comparison/<timestamp>)
   --skip-tests                Skip unit tests when building the JARs
   --pause <seconds>           Cool-down pause between the two runs (default: 30)
@@ -96,8 +96,8 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-[[ -n "$BASELINE_REF" ]] || die "--baseline ref is required"
-[[ -n "$CANDIDATE_REF" ]] || die "--candidate ref is required"
+[[ -n "$BASELINE_REF" ]] || die "--baseline ref is required. See '$(basename "$0") --help' for usage."
+[[ -n "$CANDIDATE_REF" ]] || die "--candidate ref is required. See '$(basename "$0") --help' for usage."
 [[ ${#BENCHMARK_ARGS[@]} -gt 0 ]] || die "no benchmark arguments given after '--'"
 
 cd "$SCRIPT_DIR"
@@ -151,6 +151,9 @@ build_jar() {
 build_jar "baseline" "$BASELINE_REF" "$BASELINE_SHA" "$OUTPUT_DIR/baseline"
 build_jar "candidate" "$CANDIDATE_REF" "$CANDIDATE_SHA" "$OUTPUT_DIR/candidate"
 
+echo "#################################################################"
+echo "#                        Baseline                               #"
+echo "#################################################################"
 echo "==> Running baseline benchmarks ($BASELINE_REF)"
 java -jar "$OUTPUT_DIR/baseline/benchmark.jar" --serde-path "$OUTPUT_DIR/baseline" "${BENCHMARK_ARGS[@]}"
 
@@ -159,6 +162,9 @@ if [[ "$PAUSE" -gt 0 ]]; then
     sleep "$PAUSE"
 fi
 
+echo "#################################################################"
+echo "#                        Candidate                              #"
+echo "#################################################################"
 echo "==> Running candidate benchmarks ($CANDIDATE_REF) compared to baseline"
 java -jar "$OUTPUT_DIR/candidate/benchmark.jar" --serde-path "$OUTPUT_DIR/candidate" -C "$OUTPUT_DIR/baseline" "${BENCHMARK_ARGS[@]}"
 
