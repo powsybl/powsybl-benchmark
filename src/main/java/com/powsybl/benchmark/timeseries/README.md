@@ -53,6 +53,6 @@ The benchmark isolates the factors that actually drive the cost:
 | FRAGMENTED   | true       | 100              | 0,072 ms/op (-1%)  | 0,733 ms/op (+4%) | 7,606 ms/op (+2%)  |
 | FRAGMENTED   | true       | 1000             | 0,451 ms/op (+1%)  | 4,421 ms/op (-1%) | 45,096 ms/op (0%)  |
 
-_Note: those results are for the v2026.2.1 version_
+_Note: those results are for the v2026.2.1 version, compared to the v2026.2.0 version._
 
 The algorithmic complexity of the `split` method is O(n² / k) for a single chunk and O(n * k) for fragmented chunks.
