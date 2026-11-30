@@ -12,10 +12,12 @@ All the benchmark results presented here were obtained on the same hardware and 
 | OS             | Ubuntu 22.04 LTS                     |
 
 Execution is done on a single core, there is no code parallelization, and the results are in `ms/op` unless explicitly stated.
+Comparison is done with the previous version of the PowSyBl dependencies, and the percentage of performance change is indicated in parentheses.
+Both benchmarks are ran the same day, to avoid any performance variation due to the hardware or software configuration and/or aging.
 
 ## Load flow benchmark
 
-Load flow benchmark has been done using [JMH](https://github.com/openjdk/jmh) framework and [Open Load Flow v2.3.0](https://github.com/powsybl/powsybl-open-loadflow/releases/tag/v2.3.0). 
+Load flow benchmark has been done using [JMH](https://github.com/openjdk/jmh) framework and [Open Load Flow v2.4.0](https://github.com/powsybl/powsybl-open-loadflow/releases/tag/v2.4.0). 
 More load flow engines will be added later.
 
 Six networks of various sizes have been used: 
@@ -30,16 +32,16 @@ Three different load flow parameters sets have been tested:
 - a standard one: slack bus is distributed and generator reactive limits are taken into account.
 - a standard one with the reactive limits not used
 
-| Network  | Basic parameters  | Standard parameters | Standard parameters <br/>with reactive limits not used |
-|----------|-------------------|---------------------|--------------------------------------------------------|
-| IEEE 14  | 0,13 ms/op (-11%) | 0,14 ms/op (-10%)   | 0,14 ms/op (-6%)                                       |
-| IEEE 118 | 1,10 ms/op (+1%)  | 1,56 ms/op (+7%)    | 1,21 ms/op (+2%)                                       |
-| IEEE 300 | 2,64 ms/op (+6%)  | 4,65 ms/op (+2%)    | 3,06 ms/op (-4%)                                       |
-| RTE 1888 | 18,84 ms/op (-7%) | 24,07 ms/op (+3%)   | 20,24 ms/op (-2%)                                      |
-| RTE 6515 | 90,41 ms/op (+2%) | 165,30 ms/op (+5%)  | 102,58 ms/op (-1%)                                     |
-| RealGrid | 93,83 ms/op (+5%) | 150,36 ms/op (+9%)  | 108,75 ms/op (+6%)                                     |
+| Network  | Basic parameters   | Standard parameters | Standard parameters <br/>with reactive limits not used |
+|----------|--------------------|---------------------|--------------------------------------------------------|
+| IEEE 14  | 0,16 ms/op (+2%)   | 0,19 ms/op (0%)     | 0,18 ms/op (+1%)                                       |
+| IEEE 118 | 1,32 ms/op (-2%)   | 1,87 ms/op (+1%)    | 1,49 ms/op (+1%)                                       |
+| IEEE 300 | 3,03 ms/op (0%)    | 5,27 ms/op (+1%)    | 3,60 ms/op (0%)                                        |
+| RTE 1888 | 22,20 ms/op (-1%)  | 27,91 ms/op (+1%)   | 23,83 ms/op (-1%)                                      |
+| RTE 6515 | 106,37 ms/op (+2%) | 180,61 ms/op (-1%)  | 119,02 ms/op (-1%)                                     |
+| RealGrid | 107,28 ms/op (+2%) | 168,47 ms/op (+1%)  | 126,07 ms/op (0%)                                      |
 
-_Note: those results are for the v2026.2.0 version_
+_Note: those results are for the v2026.2.1 version, compared to the v2026.2.0 version._
 
 ## Security analysis benchmark
 
@@ -51,15 +53,15 @@ contingencies have been sequentially simulated for each of the analyses (taking 
 
 The results here are the duration per contingency.
 
-| Network  | Contingencies | Basic parameters  | Standard parameters | Standard parameters <br/>with reactive limits not used |
-|----------|---------------|-------------------|---------------------|--------------------------------------------------------|
-| IEEE 14  | 17            | 0,05 ms/op (0%)   | 0,11 ms/op (+34%)   | 0,08 ms/op (+40%)                                      |
-| IEEE 118 | 177           | 0,20 ms/op (0%)   | 0,47 ms/op (+20%)   | 0,29 ms/op (+13%)                                      |
-| IEEE 300 | 304           | 0,72 ms/op (-1%)  | 1,77 ms/op (+24%)   | 0,99 ms/op (+21%)                                      |
-| RTE 1888 | 1000          | 4,17 ms/op (+25%) | 6,94 ms/op (+30%)   | 5,13 ms/op (+10%)                                      |
-| RTE 6515 | 1000          | 16,61 ms/op (+5%) | 25,69 ms/op (+9%)   | 18,60 ms/op (+31%)                                     |
+| Network  | Contingencies | Basic parameters | Standard parameters | Standard parameters <br/>with reactive limits not used |
+|----------|---------------|------------------|---------------------|--------------------------------------------------------|
+| IEEE 14  | 17            | 0,06 ms/op (+1%) | 0,12 ms/op (0%)     | 0,09 ms/op (-1%)                                       |
+| IEEE 118 | 177           | 0,22 ms/op (+2%) | 0,52 ms/op (0%)     | 0,31 ms/op (+1%)                                       |
+| IEEE 300 | 304           | 0,80 ms/op (0%)  | 1,93 ms/op (0%)     | 1,07 ms/op (-1%)                                       |
+| RTE 1888 | 1000          | 4,40 ms/op (0%)  | 7,38 ms/op (0%)     | 5,53 ms/op (+1%)                                       |
+| RTE 6515 | 1000          | 17,77 ms/op (0%) | 27,24 ms/op (0%)    | 20,38 ms/op (+1%)                                      |
 
-_Note: those results are for the v2026.2.0 version_
+_Note: those results are for the v2026.2.1 version, compared to the v2026.2.0 version._
 
 In the current version, the security analysis is unexpectedly slow for the RealGrid network. This is to be investigated.
 
@@ -114,16 +116,16 @@ permutations are computed and only the first 10,000 are selected.
 
 This table presents the average execution time per contingency and factors for all networks and parameters sets.
 
-| Network  | Contingencies | Basic parameters   | Standard parameters | Standard parameters <br/>with reactive limits not used |
-|----------|---------------|--------------------|---------------------|--------------------------------------------------------|
-| IEEE 14  | 17            | 0,06 ms/op (0%)    | 0,13 ms/op (+37%)   | 0,10 ms/op (+32%)                                      |
-| IEEE 118 | 177           | 3,10 ms/op (-4%)   | 3,48 ms/op (+1%)    | 3,32 ms/op (-1%)                                       |
-| IEEE 300 | 304           | 3,73 ms/op (+2%)   | 4,77 ms/op (+1%)    | 3,93 ms/op (-5%)                                       |
-| RTE 1888 | 1000          | 8,71 ms/op (+2%)   | 11,59 ms/op (+2%)   | 9,82 ms/op (+4%)                                       |
-| RTE 6515 | 1000          | 23,43 ms/op (+20%) | 33,31 ms/op (+4%)   | 25,88 ms/op (+22%)                                     |
-| RealGrid | 1000          | 21,79 ms/op (+1%)  | 26,23 ms/op (+3%)   | 23,86 ms/op (+15%)                                     |
+| Network  | Contingencies | Basic parameters  | Standard parameters | Standard parameters <br/>with reactive limits not used |
+|----------|---------------|-------------------|---------------------|--------------------------------------------------------|
+| IEEE 14  | 17            | 0,08 ms/op (0%)   | 0,15 ms/op (-1%)    | 0,11 ms/op (0%)                                        |
+| IEEE 118 | 177           | 3,45 ms/op (-1%)  | 3,89 ms/op (0%)     | 3,61 ms/op (0%)                                        |
+| IEEE 300 | 304           | 4,19 ms/op (+3%)  | 5,34 ms/op (+1%)    | 4,51 ms/op (0%)                                        |
+| RTE 1888 | 1000          | 9,62 ms/op (-2%)  | 12,65 ms/op (-1%)   | 10,93 ms/op (0%)                                       |
+| RTE 6515 | 1000          | 25,68 ms/op (0%)  | 36,84 ms/op (+1%)   | 28,52 ms/op (+2%)                                      |
+| RealGrid | 1000          | 23,68 ms/op (+2%) | 27,85 ms/op (-1%)   | 25,40 ms/op (0%)                                       |
 
-_Note: those results are for the v2026.2.0 version_
+_Note: those results are for the v2026.2.1 version, compared to the v2026.2.0 version._
 
 ## Running the benchmarks
 

@@ -19,7 +19,7 @@
     </parent>
 
     <artifactId>powsybl-benchmark</artifactId>
-    <version>2026.2.0-SNAPSHOT</version>
+    <version>2026.3.0-SNAPSHOT</version>
 
     <name>powsybl benchmark</name>
     <description>A set of benchmarks for PowSyBl</description>
@@ -37,7 +37,7 @@
         <jmh.version>1.37</jmh.version>
         <maven-shade-plugin.version>3.6.1</maven-shade-plugin.version>
         <picocli.version>4.7.7</picocli.version>
-        <powsybl-core.version>7.4.0</powsybl-core.version>
+        <powsybl-core.version>7.4.3</powsybl-core.version>
         <powsybl-open-loadflow.version>2.4.0</powsybl-open-loadflow.version>
 
         <!-- Other variables -->
