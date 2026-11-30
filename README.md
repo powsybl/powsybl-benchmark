@@ -17,7 +17,7 @@ Both benchmarks are ran the same day, to avoid any performance variation due to 
 
 ## Load flow benchmark
 
-Load flow benchmark has been done using [JMH](https://github.com/openjdk/jmh) framework and [Open Load Flow v2.3.0](https://github.com/powsybl/powsybl-open-loadflow/releases/tag/v2.3.0). 
+Load flow benchmark has been done using [JMH](https://github.com/openjdk/jmh) framework and [Open Load Flow v2.4.0](https://github.com/powsybl/powsybl-open-loadflow/releases/tag/v2.4.0). 
 More load flow engines will be added later.
 
 Six networks of various sizes have been used: 
