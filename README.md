@@ -34,14 +34,14 @@ Three different load flow parameters sets have been tested:
 
 | Network  | Basic parameters   | Standard parameters | Standard parameters <br/>with reactive limits not used |
 |----------|--------------------|---------------------|--------------------------------------------------------|
-| IEEE 14  | 0,16 ms/op (+2%)   | 0,19 ms/op (0%)     | 0,18 ms/op (+1%)                                       |
-| IEEE 118 | 1,32 ms/op (-2%)   | 1,87 ms/op (+1%)    | 1,49 ms/op (+1%)                                       |
-| IEEE 300 | 3,03 ms/op (0%)    | 5,27 ms/op (+1%)    | 3,60 ms/op (0%)                                        |
-| RTE 1888 | 22,20 ms/op (-1%)  | 27,91 ms/op (+1%)   | 23,83 ms/op (-1%)                                      |
-| RTE 6515 | 106,37 ms/op (+2%) | 180,61 ms/op (-1%)  | 119,02 ms/op (-1%)                                     |
-| RealGrid | 107,28 ms/op (+2%) | 168,47 ms/op (+1%)  | 126,07 ms/op (0%)                                      |
+| IEEE 14  | 0,12 ms/op (-26%)  | 0,13 ms/op (-31%)   | 0,12 ms/op (-31%)                                      |
+| IEEE 118 | 1,26 ms/op (-5%)   | 1,74 ms/op (-6%)    | 1,38 ms/op (-7%)                                       |
+| IEEE 300 | 3,04 ms/op (-1%)   | 5,10 ms/op (-3%)    | 3,50 ms/op (-3%)                                       |
+| RTE 1888 | 22,40 ms/op (-1%)  | 27,48 ms/op (-2%)   | 23,70 ms/op (-2%)                                      |
+| RTE 6515 | 107,08 ms/op (0%)  | 181,56 ms/op (0%)   | 118,69 ms/op (-2%)                                     |
+| RealGrid | 104,17 ms/op (-1%) | 162,55 ms/op (-3%)  | 122,00 ms/op (0%)                                      |
 
-_Note: those results are for the v2026.2.1 version, compared to the v2026.2.0 version._
+_Note: those results are for the v2026.3.0 version, compared to the v2026.2.1 version._
 
 ## Security analysis benchmark
 
@@ -53,15 +53,15 @@ contingencies have been sequentially simulated for each of the analyses (taking 
 
 The results here are the duration per contingency.
 
-| Network  | Contingencies | Basic parameters | Standard parameters | Standard parameters <br/>with reactive limits not used |
-|----------|---------------|------------------|---------------------|--------------------------------------------------------|
-| IEEE 14  | 17            | 0,06 ms/op (+1%) | 0,12 ms/op (0%)     | 0,09 ms/op (-1%)                                       |
-| IEEE 118 | 177           | 0,22 ms/op (+2%) | 0,52 ms/op (0%)     | 0,31 ms/op (+1%)                                       |
-| IEEE 300 | 304           | 0,80 ms/op (0%)  | 1,93 ms/op (0%)     | 1,07 ms/op (-1%)                                       |
-| RTE 1888 | 1000          | 4,40 ms/op (0%)  | 7,38 ms/op (0%)     | 5,53 ms/op (+1%)                                       |
-| RTE 6515 | 1000          | 17,77 ms/op (0%) | 27,24 ms/op (0%)    | 20,38 ms/op (+1%)                                      |
+| Network  | Contingencies | Basic parameters  | Standard parameters | Standard parameters <br/>with reactive limits not used |
+|----------|---------------|-------------------|---------------------|--------------------------------------------------------|
+| IEEE 14  | 17            | 0,05 ms/op (-10%) | 0,09 ms/op (-27%)   | 0,06 ms/op (-33%)                                      |
+| IEEE 118 | 177           | 0,22 ms/op (0%)   | 0,48 ms/op (-8%)    | 0,27 ms/op (-12%)                                      |
+| IEEE 300 | 304           | 0,81 ms/op (-1%)  | 1,89 ms/op (-2%)    | 1,04 ms/op (-4%)                                       |
+| RTE 1888 | 1000          | 4,55 ms/op (+1%)  | 7,44 ms/op (+1%)    | 5,55 ms/op (+1%)                                       |
+| RTE 6515 | 1000          | 18,27 ms/op (+4%) | 27,85 ms/op (+2%)   | 20,69 ms/op (+3%)                                      |
 
-_Note: those results are for the v2026.2.1 version, compared to the v2026.2.0 version._
+_Note: those results are for the v2026.3.0 version, compared to the v2026.2.1 version._
 
 In the current version, the security analysis is unexpectedly slow for the RealGrid network. This is to be investigated.
 
@@ -118,14 +118,14 @@ This table presents the average execution time per contingency and factors for a
 
 | Network  | Contingencies | Basic parameters  | Standard parameters | Standard parameters <br/>with reactive limits not used |
 |----------|---------------|-------------------|---------------------|--------------------------------------------------------|
-| IEEE 14  | 17            | 0,08 ms/op (0%)   | 0,15 ms/op (-1%)    | 0,11 ms/op (0%)                                        |
-| IEEE 118 | 177           | 3,45 ms/op (-1%)  | 3,89 ms/op (0%)     | 3,61 ms/op (0%)                                        |
-| IEEE 300 | 304           | 4,19 ms/op (+3%)  | 5,34 ms/op (+1%)    | 4,51 ms/op (0%)                                        |
-| RTE 1888 | 1000          | 9,62 ms/op (-2%)  | 12,65 ms/op (-1%)   | 10,93 ms/op (0%)                                       |
-| RTE 6515 | 1000          | 25,68 ms/op (0%)  | 36,84 ms/op (+1%)   | 28,52 ms/op (+2%)                                      |
-| RealGrid | 1000          | 23,68 ms/op (+2%) | 27,85 ms/op (-1%)   | 25,40 ms/op (0%)                                       |
+| IEEE 14  | 17            | 0,07 ms/op (-5%)  | 0,11 ms/op (-24%)   | 0,08 ms/op (-26%)                                      |
+| IEEE 118 | 177           | 3,52 ms/op (+2%)  | 3,84 ms/op (-1%)    | 3,59 ms/op (0%)                                        |
+| IEEE 300 | 304           | 4,19 ms/op (+2%)  | 5,22 ms/op (-1%)    | 4,42 ms/op (-1%)                                       |
+| RTE 1888 | 1000          | 9,66 ms/op (0%)   | 12,69 ms/op (0%)    | 11,00 ms/op (+2%)                                      |
+| RTE 6515 | 1000          | 25,50 ms/op (+1%) | 36,08 ms/op (0%)    | 28,19 ms/op (-1%)                                      |
+| RealGrid | 1000          | 24,65 ms/op (+5%) | 28,97 ms/op (+2%)   | 25,98 ms/op (+2%)                                      |
 
-_Note: those results are for the v2026.2.1 version, compared to the v2026.2.0 version._
+_Note: those results are for the v2026.3.0 version, compared to the v2026.2.1 version._
 
 ## Running the benchmarks
 

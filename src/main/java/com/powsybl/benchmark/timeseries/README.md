@@ -24,9 +24,9 @@ render it as an expression string. The `size` parameter is the number of nodes.
 
 | Operation     | 1000             | 2000             | 4000             | 8000            |
 |---------------|------------------|------------------|------------------|-----------------|
-| Node printing | 0,04 ms/op (-1%) | 0,09 ms/op (+3%) | 0,19 ms/op (+1%) | 0,39 ms/op (0%) |
+| Node printing | 0,04 ms/op (-1%) | 0,09 ms/op (-1%) | 0,19 ms/op (+1%) | 0,40 ms/op (0%) |
 
-_Note: those results are for the v2026.2.1 version, compared to the v2026.2.0 version._
+_Note: those results are for the v2026.3.0 version, compared to the v2026.2.1 version._
 
 ### Split benchmark
 This benchmark measures `TimeSeries.split(list, newChunkSize)`, which slices a stored double time series
@@ -42,17 +42,17 @@ The benchmark isolates the factors that actually drive the cost:
 - `SINGLE_CHUNK`: one large chunk (uncompressed or compressed)
 - `FRAGMENTED`: many single chunks (uncompressed or compressed)
 
-| Layout       | Compressed | newChunkSize (k) | size = 1000        | size = 10000      | size = 100000      |
-|--------------|------------|------------------|--------------------|-------------------|--------------------|
-| SINGLE_CHUNK | false      | 100              | 0,004 ms/op (0%)   | 0,333 ms/op (-2%) | 32,318 ms/op (0%)  |
-| SINGLE_CHUNK | false      | 1000             | 0,000 ms/op (-14%) | 0,036 ms/op (-3%) | 3,307 ms/op (0%)   |
-| FRAGMENTED   | false      | 100              | 0,042 ms/op (0%)   | 0,431 ms/op (0%)  | 4,450 ms/op (-2%)  |
-| FRAGMENTED   | false      | 1000             | 0,278 ms/op (0%)   | 2,812 ms/op (+1%) | 27,752 ms/op (-3%) |
-| SINGLE_CHUNK | true       | 100              | 0,001 ms/op (+1%)  | 0,006 ms/op (-8%) | 0,047 ms/op (-4%)  |
-| SINGLE_CHUNK | true       | 1000             | 0,000 ms/op (-12%) | 0,001 ms/op (+5%) | 0,006 ms/op (+10%) |
-| FRAGMENTED   | true       | 100              | 0,072 ms/op (-1%)  | 0,733 ms/op (+4%) | 7,606 ms/op (+2%)  |
-| FRAGMENTED   | true       | 1000             | 0,451 ms/op (+1%)  | 4,421 ms/op (-1%) | 45,096 ms/op (0%)  |
+| Layout       | Compressed | newChunkSize (k) | size = 1000       | size = 10000      | size = 100000      |
+|--------------|------------|------------------|-------------------|-------------------|--------------------|
+| SINGLE_CHUNK | false      | 100              | 0,003 ms/op (-1%) | 0,325 ms/op (-1%) | 31,521 ms/op (0%)  |
+| SINGLE_CHUNK | false      | 1000             | 0,000 ms/op (-6%) | 0,035 ms/op (-1%) | 3,230 ms/op (0%)   |
+| FRAGMENTED   | false      | 100              | 0,041 ms/op (-3%) | 0,424 ms/op (-1%) | 4,452 ms/op (+1%)  |
+| FRAGMENTED   | false      | 1000             | 0,270 ms/op (-2%) | 2,736 ms/op (+1%) | 27,657 ms/op (+2%) |
+| SINGLE_CHUNK | true       | 100              | 0,001 ms/op (0%)  | 0,006 ms/op (+2%) | 0,046 ms/op (0%)   |
+| SINGLE_CHUNK | true       | 1000             | 0,000 ms/op (+1%) | 0,001 ms/op (+1%) | 0,006 ms/op (+2%)  |
+| FRAGMENTED   | true       | 100              | 0,072 ms/op (-1%) | 0,717 ms/op (0%)  | 7,504 ms/op (0%)   |
+| FRAGMENTED   | true       | 1000             | 0,441 ms/op (0%)  | 4,377 ms/op (0%)  | 44,559 ms/op (0%)  |
 
-_Note: those results are for the v2026.2.1 version, compared to the v2026.2.0 version._
+_Note: those results are for the v2026.3.0 version, compared to the v2026.2.1 version._
 
 The algorithmic complexity of the `split` method is O(n² / k) for a single chunk and O(n * k) for fragmented chunks.
