@@ -39,8 +39,12 @@ public class NetworkSerializationBenchmark {
 
     @Benchmark
     public void benchmark1NetworkDeserialization(Blackhole blackhole, CommonFormatsNetworkSerializationState serializationState) {
-        Network network = Network.read(serializationState.getFilePath());
-        blackhole.consume(network);
+        if (CommonFormatsNetworkSerializationState.CGMES_DIFF.equals(serializationState.getFormat())) {
+            blackhole.consume(serializationState.getCgmesDifference().update());
+        } else {
+            Network network = Network.read(serializationState.getFilePath());
+            blackhole.consume(network);
+        }
     }
 
     @Benchmark
@@ -54,7 +58,11 @@ public class NetworkSerializationBenchmark {
     @Benchmark
     public void benchmark3NetworkFileSerialization(Blackhole blackhole, CommonFormatsNetworkSerializationState serializationState) {
         Path path = serializationState.getOutputPath();
-        serializationState.getNetwork().write(serializationState.getFormat(), serializationState.getProperties(), path);
+        if (CommonFormatsNetworkSerializationState.CGMES_DIFF.equals(serializationState.getFormat())) {
+            serializationState.getCgmesDifference().write(path);
+        } else {
+            serializationState.getNetwork().write(serializationState.getFormat(), serializationState.getProperties(), path);
+        }
         blackhole.consume(path);
     }
 

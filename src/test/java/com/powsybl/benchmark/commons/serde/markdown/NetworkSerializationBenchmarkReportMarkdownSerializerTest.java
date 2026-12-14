@@ -54,11 +54,13 @@ class NetworkSerializationBenchmarkReportMarkdownSerializerTest extends Abstract
         Map<String, String> jiidmFormat1 = params("firstNetwork", "JIIDM");
         Map<String, String> biidmFormat1 = params("firstNetwork", "BIIDM");
         Map<String, String> cgmesFormat1 = params("firstNetwork", "CGMES");
+        Map<String, String> cgmesDiffFormat1 = params("firstNetwork", "CGMES_DIFF");
 
         Map<String, String> xiidmFormat2 = params("secondNetwork", "XIIDM");
         Map<String, String> jiidmFormat2 = params("secondNetwork", "JIIDM");
         Map<String, String> biidmFormat2 = params("secondNetwork", "BIIDM");
         Map<String, String> cgmesFormat2 = params("secondNetwork", "CGMES");
+        Map<String, String> cgmesDiffFormat2 = params("secondNetwork", "CGMES_DIFF");
 
         return List.of(
             // Deserialization
@@ -66,29 +68,32 @@ class NetworkSerializationBenchmarkReportMarkdownSerializerTest extends Abstract
             BenchmarkTestUtils.mockRunResult(deserialization, jiidmFormat1, 2.0),
             BenchmarkTestUtils.mockRunResult(deserialization, biidmFormat1, 3.0),
             BenchmarkTestUtils.mockRunResult(deserialization, cgmesFormat1, 4.0),
+            BenchmarkTestUtils.mockRunResult(deserialization, cgmesDiffFormat1, 0.5),
 
             // Stream Serialization
             BenchmarkTestUtils.mockRunResult(streamSerialization, xiidmFormat1, 2.137),
             BenchmarkTestUtils.mockRunResult(streamSerialization, jiidmFormat1, 1.0),
             BenchmarkTestUtils.mockRunResult(streamSerialization, biidmFormat1, 4.0),
-            // no CGMES stream serialization
+            // no CGMES and no CGMES difference stream serialization
 
             // File Serialization
             BenchmarkTestUtils.mockRunResult(fileSerialization, xiidmFormat1, 3.0),
             BenchmarkTestUtils.mockRunResult(fileSerialization, jiidmFormat1, 2.0002),
             BenchmarkTestUtils.mockRunResult(fileSerialization, biidmFormat1, 1.078),
             BenchmarkTestUtils.mockRunResult(fileSerialization, cgmesFormat1, 5.12),
+            BenchmarkTestUtils.mockRunResult(fileSerialization, cgmesDiffFormat1, 0.25),
 
             // Copy
             BenchmarkTestUtils.mockRunResult(copy, xiidmFormat1, 4.0),
             BenchmarkTestUtils.mockRunResult(copy, jiidmFormat1, 3.0),
             BenchmarkTestUtils.mockRunResult(copy, biidmFormat1, 2.0),
-            //no CGMES network copy
+            //no CGMES and no CGMES difference network copy
 
             BenchmarkTestUtils.mockRunResult(deserialization, xiidmFormat2, 2.3),
             BenchmarkTestUtils.mockRunResult(deserialization, jiidmFormat2, 4.0),
             BenchmarkTestUtils.mockRunResult(deserialization, biidmFormat2, 1.7),
-            BenchmarkTestUtils.mockRunResult(deserialization, cgmesFormat2, 5.5)
+            BenchmarkTestUtils.mockRunResult(deserialization, cgmesFormat2, 5.5),
+            BenchmarkTestUtils.mockRunResult(deserialization, cgmesDiffFormat2, 0.75)
         );
     }
 }

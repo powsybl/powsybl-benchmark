@@ -27,7 +27,8 @@ public class NetworkSerializationMarkdownResultsExporter extends AbstractMarkdow
     private static final Map<String, String> FORMAT_COLUMN_NAMES = Map.of(
         "XIIDM", "XML (XIIDM)",
         "JIIDM", "JSON (JIIDM)",
-        "BIIDM", "Binary (BIIDM)"
+        "BIIDM", "Binary (BIIDM)",
+        "CGMES_DIFF", "CGMES difference"
     );
 
     public NetworkSerializationMarkdownResultsExporter() {
@@ -46,8 +47,9 @@ public class NetworkSerializationMarkdownResultsExporter extends AbstractMarkdow
         for (BenchmarkResult result : results) {
             line.put(getPrettyColumnName(result), getFormattedScore(result));
         }
-        //missing CGMES case
+        //missing CGMES cases
         line.putIfAbsent("CGMES", "—");
+        line.putIfAbsent("CGMES difference", "—");
         return line;
     }
 
