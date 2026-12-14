@@ -25,32 +25,6 @@ public class ContingencySerializationMarkdownResultsExporter extends AbstractMul
     }
 
     @Override
-    protected String[] columnNames(List<BenchmarkResult> resultsForNetwork) {
-        return new String[] {
-            "Benchmark Operation",
-            TIME_STRING
-        };
-    }
-
-    @Override
-    protected Map<String, String> getLine(List<BenchmarkResult> results) {
-        return Map.of(
-            "Benchmark Operation", getPrettyOperationName(results.getFirst().benchmarkName()),
-            TIME_STRING, getFormattedScore(results.getFirst(), 3)
-        );
-    }
-
-    @Override
-    protected Map<String, Double> getLineScores(List<BenchmarkResult> results) {
-        return Map.of(TIME_STRING, results.getFirst().score());
-    }
-
-    @Override
-    protected Map<String, Double> getLineScoresError(List<BenchmarkResult> results) {
-        return Map.of(TIME_STRING, results.getFirst().scoreError());
-    }
-
-    @Override
     protected String getPrettyOperationName(String fullOperationName) {
         String shortName = fullOperationName.substring(fullOperationName.lastIndexOf('.') + 1);
         return switch (shortName) {
