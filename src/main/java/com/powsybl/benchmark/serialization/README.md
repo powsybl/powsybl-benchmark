@@ -19,23 +19,29 @@ Network serialization benchmark has been done with RTE 6515 buses network and th
 [ENTSOE RealGrid network v3.0.3](https://www.entsoe.eu/Documents/CIM_documents/Grid_Model_CIM/CGMES_ConformityAssessmentScheme_TestConfigurations_v3-0-3.zip).
 The results presented here are the average time per operation, given in ms/op.
 
+The format `CGMES_DIFF` measures an SSH difference model (IEC 61970-552). Its column shows — until its values come from the same machine as the other columns.
+The network is written to CGMES and read again.
+A difference A changes 15% of the loads (`p0`) and 15% of the generators (`targetP`), and a difference B undoes A.
+- Deserialization: `network.update` with A and with B in turn (read, check and apply of the difference). It is an update of a loaded network, not a full import.
+- File Serialization: the export of A from the recorded changes, with `SteadyStateHypothesisExport.write`.
+
 For the RTE 6515 buses network:
 
-| Benchmark Operation  | XML (XIIDM)   | JSON (JIIDM) | Binary (BIIDM) | CGMES         |
-|----------------------|---------------|--------------|----------------|---------------|
-| Deserialization      | 82,19 (0%)    | 50,89 (-1%)  | 34,20 (-2%)    | 1466,49 (-1%) |
-| Stream Serialization | 87,79 (+2%)   | 83,19 (0%)   | 71,92 (0%)     | —             |
-| File Serialization   | 174,86 (-17%) | 88,90 (-30%) | 75,72 (-33%)   | 679,65 (0%)   |
-| Copy                 | 183,71 (-1%)  | 99,39 (+1%)  | 106,37 (+1%)   | —             |
+| Benchmark Operation  | XML (XIIDM)   | JSON (JIIDM) | Binary (BIIDM) | CGMES         | CGMES difference |
+|----------------------|---------------|--------------|----------------|---------------|------------------|
+| Deserialization      | 82,19 (0%)    | 50,89 (-1%)  | 34,20 (-2%)    | 1466,49 (-1%) | —                |
+| Stream Serialization | 87,79 (+2%)   | 83,19 (0%)   | 71,92 (0%)     | —             | —                |
+| File Serialization   | 174,86 (-17%) | 88,90 (-30%) | 75,72 (-33%)   | 679,65 (0%)   | —                |
+| Copy                 | 183,71 (-1%)  | 99,39 (+1%)  | 106,37 (+1%)   | —             | —                |
 
 For the ENTSOE RealGrid network:
 
-| Benchmark Operation  | XML (XIIDM)   | JSON (JIIDM)  | Binary (BIIDM) | CGMES         |
-|----------------------|---------------|---------------|----------------|---------------|
-| Deserialization      | 311,94 (+1%)  | 176,82 (+5%)  | 107,34 (+4%)   | 3565,13 (-1%) |
-| Stream Serialization | 275,28 (-1%)  | 229,84 (+2%)  | 174,01 (0%)    | —             |
-| File Serialization   | 685,94 (-14%) | 237,14 (-33%) | 186,79 (-35%)  | 1895,10 (0%)  |
-| Copy                 | 768,80 (+3%)  | 290,31 (-2%)  | 259,10 (+1%)   | —             |
+| Benchmark Operation  | XML (XIIDM)   | JSON (JIIDM)  | Binary (BIIDM) | CGMES         | CGMES difference |
+|----------------------|---------------|---------------|----------------|---------------|------------------|
+| Deserialization      | 311,94 (+1%)  | 176,82 (+5%)  | 107,34 (+4%)   | 3565,13 (-1%) | —                |
+| Stream Serialization | 275,28 (-1%)  | 229,84 (+2%)  | 174,01 (0%)    | —             | —                |
+| File Serialization   | 685,94 (-14%) | 237,14 (-33%) | 186,79 (-35%)  | 1895,10 (0%)  | —                |
+| Copy                 | 768,80 (+3%)  | 290,31 (-2%)  | 259,10 (+1%)   | —             | —                |
 
 _Note: those results are for the v2026.2.1 version, compared to the v2026.2.0 version_
 
