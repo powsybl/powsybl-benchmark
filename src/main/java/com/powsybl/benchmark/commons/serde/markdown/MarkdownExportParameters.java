@@ -12,6 +12,7 @@ package com.powsybl.benchmark.commons.serde.markdown;
  */
 public final class MarkdownExportParameters {
     private boolean useColors = false;
+    //TODO the default is set both here and in BenchmarkRunner, should we set it only in one place ?
     private double resultVariationWarningThreshold = 0.1;
 
     public boolean useColors() {
@@ -28,6 +29,13 @@ public final class MarkdownExportParameters {
         this.useColors = useColors;
     }
 
+    /**
+     * Returns the threshold for warning about results that are within error margins but still have a big relative variations.
+     * All variations above this threshold that are within error margins will be highlighted in the exported Markdown tables.
+     * If it is outside error margins, another color will be used.
+     * Default is {@code 0.1}
+     * @return the threshold value
+     */
     public double getResultVariationWarningThreshold() {
         return resultVariationWarningThreshold;
     }

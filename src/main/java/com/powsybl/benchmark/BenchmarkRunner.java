@@ -64,8 +64,12 @@ public final class BenchmarkRunner implements Runnable {
     @CommandLine.Option(names = {"--export-markdown-only", "-E"}, description = "Only export existing JSON results to Markdown without running benchmarks", defaultValue = "false")
     private boolean exportMarkdownOnly = false;
 
-    @CommandLine.Option(names = "--colors, -c", description = "Use colors in the exported Markdown tables", defaultValue = "false")
+    @CommandLine.Option(names = {"--colors, -c"}, description = "Use colors in the exported Markdown tables", defaultValue = "false")
     private boolean useColors = false;
+
+    @CommandLine.Option(names = "--result-variation-warning-threshold",
+        description = "Threshold for warning about results that are within error margins but still have a big relative variations", defaultValue = "0.1")
+    private double resultVariationWarningThreshold = 0.1;
 
     @CommandLine.Option(names = {"--list", "-l"}, description = "List benchmarks that would be run by the command, but do not run them", defaultValue = "false")
     private boolean listBenchmarks = false;
@@ -143,8 +147,7 @@ public final class BenchmarkRunner implements Runnable {
                 checkOrCreateDirectory(benchmarkOutputPath);
             }
 
-            MarkdownExportParameters parameters = new MarkdownExportParameters();
-            parameters.setUseColors(useColors);
+            MarkdownExportParameters parameters = createMarkdownExportParameters();
 
             if (exportMarkdownOnly) {
                 exportExistingJsonReportsToMarkdown(benchmarkOutputPath, benchmarkArgs, parameters);
@@ -386,5 +389,12 @@ public final class BenchmarkRunner implements Runnable {
         } catch (ClassNotFoundException ignored) {
             // skip entries whose class cannot be loaded
         }
+    }
+
+    private MarkdownExportParameters createMarkdownExportParameters() {
+        MarkdownExportParameters parameters = new MarkdownExportParameters();
+        parameters.setUseColors(useColors);
+        parameters.setResultVariationWarningThreshold(resultVariationWarningThreshold);
+        return parameters;
     }
 }
