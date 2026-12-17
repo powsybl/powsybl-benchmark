@@ -39,6 +39,11 @@ class XmxSecurityAnalysisBenchmarkReportMarkdownSerializerTest extends AbstractM
     }
 
     @Override
+    protected List<String> getResourceWithBaselineAndColorsPaths() {
+        return List.of("/xmx-security-analysis-report-with-baseline-and-colors.md");
+    }
+
+    @Override
     protected List<RunResult> buildResults() {
         String benchClass = getBenchClass();
         List<RunResult> runResults = new ArrayList<>();

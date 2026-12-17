@@ -47,6 +47,11 @@ class ContingenciesBenchmarkReportMarkdownSerializerTest extends AbstractMarkdow
     }
 
     @Override
+    protected List<String> getResourceWithBaselineAndColorsPaths() {
+        return List.of("/contingencies-report-with-baseline-and-colors.md");
+    }
+
+    @Override
     protected List<RunResult> buildResults() {
         String benchName = getBenchClass() + ".benchmark";
         return List.of(

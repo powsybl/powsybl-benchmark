@@ -35,6 +35,11 @@ public class ActionListMarkdownResultsExporterTest extends AbstractMarkdownSeria
     }
 
     @Override
+    protected List<String> getResourceWithBaselineAndColorsPaths() {
+        return List.of("/action-list-serialization-report-with-baseline-and-colors.md");
+    }
+
+    @Override
     protected List<RunResult> buildResults() {
         String benchName = getBenchClass() + ".";
         return List.of(

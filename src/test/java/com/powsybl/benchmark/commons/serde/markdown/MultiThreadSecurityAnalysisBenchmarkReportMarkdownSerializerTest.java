@@ -39,6 +39,11 @@ class MultiThreadSecurityAnalysisBenchmarkReportMarkdownSerializerTest extends A
     }
 
     @Override
+    protected List<String> getResourceWithBaselineAndColorsPaths() {
+        return List.of("/multi-thread-security-analysis-report-with-baseline-and-colors.md");
+    }
+
+    @Override
     protected List<RunResult> buildResults() {
         String benchName = getBenchClass() + ".benchmark";
         return List.of(

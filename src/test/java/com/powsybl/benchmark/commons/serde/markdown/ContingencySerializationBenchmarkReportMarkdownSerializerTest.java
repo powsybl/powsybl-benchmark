@@ -35,6 +35,11 @@ class ContingencySerializationBenchmarkReportMarkdownSerializerTest extends Abst
     }
 
     @Override
+    protected List<String> getResourceWithBaselineAndColorsPaths() {
+        return List.of("/contingency-serialization-report-with-baseline-and-colors.md");
+    }
+
+    @Override
     protected List<RunResult> buildResults() {
         String benchName = getBenchClass() + ".";
         return List.of(

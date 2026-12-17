@@ -35,6 +35,11 @@ public class LimitScalingMarkdownResultsExporterTest extends AbstractMarkdownSer
     }
 
     @Override
+    protected List<String> getResourceWithBaselineAndColorsPaths() {
+        return List.of("/limit-scaling-serialization-report-with-baseline-and-colors.md");
+    }
+
+    @Override
     protected List<RunResult> buildResults() {
         String benchName = getBenchClass() + ".";
         return List.of(

@@ -43,6 +43,11 @@ class NetworkSerializationBenchmarkReportMarkdownSerializerTest extends Abstract
     }
 
     @Override
+    protected List<String> getResourceWithBaselineAndColorsPaths() {
+        return List.of("/network-serialization-report_1-with-baseline-and-colors.md", "/network-serialization-report_2-with-baseline-and-colors.md");
+    }
+
+    @Override
     protected List<RunResult> buildResults() {
         String benchClass = getBenchClass();
         String deserialization = benchClass + ".benchmark1NetworkDeserialization";

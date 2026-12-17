@@ -68,7 +68,9 @@ public abstract class AbstractMarkdownSerializerTest {
         testReportToStringFullPath(benchClass, filenameStart, runResults, expectedResourcePath, baselineDirectoryPath, new MarkdownExportParameters());
     }
 
-    protected void testReportToStringFullPath(String benchClass, String filenameStart, List<RunResult> runResults, String expectedResourcePath, Path baselineDirectoryPath, MarkdownExportParameters markdownExportParameters) throws IOException {
+    protected void testReportToStringFullPath(String benchClass, String filenameStart, List<RunResult> runResults,
+                                              String expectedResourcePath, Path baselineDirectoryPath,
+                                              MarkdownExportParameters markdownExportParameters) throws IOException {
         BenchmarkReport report = BenchmarkTestUtils.mockBenchmarkReport(benchClass, runResults);
         ResultsExporter.export(report, tempDir, baselineDirectoryPath, "", markdownExportParameters);
 
