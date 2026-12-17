@@ -29,6 +29,10 @@ public final class BenchmarkTestUtils {
     private BenchmarkTestUtils() {
     }
 
+    public static RunResult mockRunResult(String benchmarkName, Map<String, String> parameters, double score, double scoreError) {
+        return mockRunResult(benchmarkName, parameters, Mode.AverageTime, score, scoreError, "ms/op");
+    }
+
     public static RunResult mockRunResult(String benchmarkName, Map<String, String> parameters, Mode mode, double score, double scoreError, String scoreUnit) {
         return mockRunResult(benchmarkName, parameters, mode, score, scoreError, scoreUnit, Map.of());
     }

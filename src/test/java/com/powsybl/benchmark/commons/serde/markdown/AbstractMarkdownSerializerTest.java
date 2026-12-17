@@ -53,9 +53,24 @@ public abstract class AbstractMarkdownSerializerTest {
         }
     }
 
+    @Test
+    public void testReportToStringWithBaselineAndColors() throws IOException, URISyntaxException {
+        MarkdownExportParameters parameters = new MarkdownExportParameters();
+        parameters.setUseColors(true);
+        for (int i = 0; i < getBenchFilenames().size(); ++i) {
+            testReportToStringFullPath(getBenchClass(), getBenchFilenames().get(i), buildResults(), getResourceWithBaselineAndColorsPaths().get(i),
+                Paths.get(Objects.requireNonNull(getClass().getResource(getBaselineDirectoryPathString())).toURI()),
+                parameters);
+        }
+    }
+
     protected void testReportToStringFullPath(String benchClass, String filenameStart, List<RunResult> runResults, String expectedResourcePath, Path baselineDirectoryPath) throws IOException {
+        testReportToStringFullPath(benchClass, filenameStart, runResults, expectedResourcePath, baselineDirectoryPath, new MarkdownExportParameters());
+    }
+
+    protected void testReportToStringFullPath(String benchClass, String filenameStart, List<RunResult> runResults, String expectedResourcePath, Path baselineDirectoryPath, MarkdownExportParameters markdownExportParameters) throws IOException {
         BenchmarkReport report = BenchmarkTestUtils.mockBenchmarkReport(benchClass, runResults);
-        ResultsExporter.export(report, tempDir, baselineDirectoryPath, "", new MarkdownExportParameters());
+        ResultsExporter.export(report, tempDir, baselineDirectoryPath, "", markdownExportParameters);
 
         String actual = Files.readString(tempDir.resolve(SerDeUtil.getMatchingFileFromPath(
                     tempDir,
@@ -99,6 +114,13 @@ public abstract class AbstractMarkdownSerializerTest {
      * @return A list of strings representing the relative paths to the resource files.
      */
     protected abstract List<String> getResourceWithBaselinePaths();
+
+    /**
+     * Retrieves a list of resource paths that are the expected results when a comparison to a baseline is done and colors are used.
+     *
+     * @return A list of strings representing the relative paths to the resource files.
+     */
+    protected abstract List<String> getResourceWithBaselineAndColorsPaths();
 
     /**
      * Retrieves the path to the baseline directory as a string.
