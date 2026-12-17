@@ -17,7 +17,7 @@ import java.util.Map;
  */
 public abstract class AbstractMultipleOperationsMarkdownResultsExporter extends AbstractMarkdownResultsExporter {
 
-    private static final String TIME_STRING = "Time (ms/op)";
+    protected static final String TIME_STRING = "Time (ms/op)";
 
     protected AbstractMultipleOperationsMarkdownResultsExporter(List<String> benchmarksClasses) {
         super(benchmarksClasses);
@@ -49,5 +49,10 @@ public abstract class AbstractMultipleOperationsMarkdownResultsExporter extends 
     @Override
     protected Map<String, Double> getLineScores(List<BenchmarkResult> results) {
         return Map.of(TIME_STRING, results.getFirst().score());
+    }
+
+    @Override
+    protected Map<String, Double> getLineScoresError(List<BenchmarkResult> results) {
+        return Map.of(TIME_STRING, results.getFirst().scoreError());
     }
 }

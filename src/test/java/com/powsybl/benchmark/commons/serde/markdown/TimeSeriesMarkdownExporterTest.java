@@ -35,6 +35,11 @@ public class TimeSeriesMarkdownExporterTest extends AbstractMarkdownSerializerTe
     }
 
     @Override
+    protected List<String> getResourceWithBaselineAndColorsPaths() {
+        return List.of("/timeseries-report-with-baseline-and-colors.md");
+    }
+
+    @Override
     protected List<RunResult> buildResults() {
         String benchName = getBenchClass() + ".";
         return List.of(

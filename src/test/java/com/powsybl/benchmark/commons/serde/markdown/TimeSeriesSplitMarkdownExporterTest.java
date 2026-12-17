@@ -65,6 +65,11 @@ public class TimeSeriesSplitMarkdownExporterTest extends AbstractMarkdownSeriali
         return List.of("/timeseries-split-report-with-baseline.md");
     }
 
+    @Override
+    protected List<String> getResourceWithBaselineAndColorsPaths() {
+        return List.of("/timeseries-split-report-with-baseline-and-colors.md");
+    }
+
     private Map<String, String> params(String layout, String compressed, String newChunkSize, String size) {
         return Map.of("layout", layout, "compressed", compressed, "newChunkSize", newChunkSize, "size", size);
     }

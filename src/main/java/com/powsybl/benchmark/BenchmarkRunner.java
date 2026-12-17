@@ -10,6 +10,7 @@ package com.powsybl.benchmark;
 import com.powsybl.benchmark.commons.FullBenchmark;
 import com.powsybl.benchmark.commons.ReleaseBenchmark;
 import com.powsybl.benchmark.commons.serde.*;
+import com.powsybl.benchmark.commons.serde.markdown.MarkdownExportParameters;
 import com.powsybl.commons.PowsyblException;
 import org.openjdk.jmh.results.RunResult;
 import org.openjdk.jmh.runner.Runner;
@@ -62,6 +63,13 @@ public final class BenchmarkRunner implements Runnable {
 
     @CommandLine.Option(names = {"--export-markdown-only", "-E"}, description = "Only export existing JSON results to Markdown without running benchmarks", defaultValue = "false")
     private boolean exportMarkdownOnly = false;
+
+    @CommandLine.Option(names = {"--colors, -c"}, description = "Use colors in the exported Markdown tables", defaultValue = "false")
+    private boolean useColors = false;
+
+    @CommandLine.Option(names = {"--result-variation-warning-threshold-percent", "-W"},
+        description = "Threshold for warning about results that are within error margins but still have a big relative variations (in percent)", defaultValue = "10")
+    private double resultVariationWarningThreshold = 10;
 
     @CommandLine.Option(names = {"--list", "-l"}, description = "List benchmarks that would be run by the command, but do not run them", defaultValue = "false")
     private boolean listBenchmarks = false;
@@ -139,10 +147,12 @@ public final class BenchmarkRunner implements Runnable {
                 checkOrCreateDirectory(benchmarkOutputPath);
             }
 
+            MarkdownExportParameters parameters = createMarkdownExportParameters();
+
             if (exportMarkdownOnly) {
-                exportExistingJsonReportsToMarkdown(benchmarkOutputPath, benchmarkArgs);
+                exportExistingJsonReportsToMarkdown(benchmarkOutputPath, benchmarkArgs, parameters);
             } else {
-                runAndExportBenchmarks(benchmarkOutputPath, benchmarkArgs);
+                runAndExportBenchmarks(benchmarkOutputPath, benchmarkArgs, parameters);
             }
         }
     }
@@ -319,7 +329,7 @@ public final class BenchmarkRunner implements Runnable {
         return cleanedBenchmarkArgs.toArray(new String[0]);
     }
 
-    private void exportExistingJsonReportsToMarkdown(Path benchmarkOutputPath, String[] benchmarkArgs) {
+    private void exportExistingJsonReportsToMarkdown(Path benchmarkOutputPath, String[] benchmarkArgs, MarkdownExportParameters parameters) {
         // Clean benchmark classes from regex characters to match the JSON files
         String[] cleanedBenchmarkArgs = getBenchmarkClassesFromBenchmarkArgs(benchmarkArgs);
 
@@ -334,10 +344,10 @@ public final class BenchmarkRunner implements Runnable {
         }
 
         // Markdown export
-        ResultsExporter.exportAll(reports, benchmarkOutputPath, baselineDirectory, baselineTimestamp);
+        ResultsExporter.exportAll(reports, benchmarkOutputPath, baselineDirectory, baselineTimestamp, parameters);
     }
 
-    private void runAndExportBenchmarks(Path benchmarkOutputPath, String[] benchmarkArgs) {
+    private void runAndExportBenchmarks(Path benchmarkOutputPath, String[] benchmarkArgs, MarkdownExportParameters parameters) {
         List<BenchmarkReport> reports;
         try {
             String[] allArgs = Stream.concat(Arrays.stream(benchmarkArgs), Arrays.stream(getJmhOptions())).toArray(String[]::new);
@@ -359,7 +369,7 @@ public final class BenchmarkRunner implements Runnable {
             BenchmarkReportJsonSerDe.writeReports(reports, benchmarkOutputPath);
 
             // Markdown export
-            ResultsExporter.exportAll(reports, benchmarkOutputPath, baselineDirectory, baselineTimestamp);
+            ResultsExporter.exportAll(reports, benchmarkOutputPath, baselineDirectory, baselineTimestamp, parameters);
         }
     }
 
@@ -379,5 +389,12 @@ public final class BenchmarkRunner implements Runnable {
         } catch (ClassNotFoundException ignored) {
             // skip entries whose class cannot be loaded
         }
+    }
+
+    private MarkdownExportParameters createMarkdownExportParameters() {
+        MarkdownExportParameters parameters = new MarkdownExportParameters();
+        parameters.setUseColors(useColors);
+        parameters.setResultVariationWarningThresholdPercent(resultVariationWarningThreshold);
+        return parameters;
     }
 }

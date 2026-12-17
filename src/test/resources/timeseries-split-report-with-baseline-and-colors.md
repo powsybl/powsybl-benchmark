@@ -1,0 +1,10 @@
+| Layout       | Compressed | newChunkSize (k) | size = 1000                                         | size = 10000                                        | size = 100000                                       |
+|--------------|------------|------------------|-----------------------------------------------------|-----------------------------------------------------|-----------------------------------------------------|
+| SINGLE_CHUNK | false      | 100              | 1.000 ms/op <span style="color:red">(+100%)</span>  | 2.000 ms/op <span style="color:green">(-13%)</span> | 3.000 ms/op (0%)                                    |
+| SINGLE_CHUNK | false      | 1000             | 4.000 ms/op <span style="color:green">(-20%)</span> | 5.000 ms/op <span style="color:green">(-17%)</span> | 6.000 ms/op <span style="color:green">(-14%)</span> |
+| SINGLE_CHUNK | true       | 100              | 7.000 ms/op (0%)                                    | 8.000 ms/op (0%)                                    | 9.000 ms/op (0%)                                    |
+| SINGLE_CHUNK | true       | 1000             | 10.000 ms/op (0%)                                   | 11.000 ms/op (0%)                                   | 12.000 ms/op (0%)                                   |
+| FRAGMENTED   | false      | 100              | 13.000 ms/op <span style="color:red">(+550%)</span> | 14.000 ms/op <span style="color:red">(+75%)</span>  | 15.000 ms/op <span style="color:red">(+67%)</span>  |
+| FRAGMENTED   | false      | 1000             | 16.000 ms/op <span style="color:red">(+60%)</span>  | 17.000 ms/op <span style="color:red">(+13%)</span>  | 18.000 ms/op <span style="color:red">(+80%)</span>  |
+| FRAGMENTED   | true       | 100              | 19.000 ms/op (0%)                                   | 20.000 ms/op (0%)                                   | 21.000 ms/op (0%)                                   |
+| FRAGMENTED   | true       | 1000             | 22.000 ms/op (0%)                                   | 23.000 ms/op (0%)                                   | 24.000 ms/op <span style="color:red">(+20%)</span>  |

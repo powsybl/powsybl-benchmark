@@ -39,15 +39,20 @@ class LoadFlowBenchmarkReportMarkdownSerializerTest extends AbstractMarkdownSeri
     }
 
     @Override
+    protected List<String> getResourceWithBaselineAndColorsPaths() {
+        return List.of("/load-flow-report-with-baseline-and-colors.md");
+    }
+
+    @Override
     protected List<RunResult> buildResults() {
         String benchName = getBenchClass() + ".benchmarkLoadFlow";
         return List.of(
-            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.IEEE_300, "BASIC"), 10.0),
-            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.IEEE_300, "STANDARD"), 15.0),
-            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.IEEE_300, "STANDARD_REACTIVE_LIMITS_NOT_USED"), 12.0),
-            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.REAL_GRID, "BASIC"), 100.0),
-            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.REAL_GRID, "STANDARD"), 150.0),
-            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.REAL_GRID, "STANDARD_REACTIVE_LIMITS_NOT_USED"), 120.0)
+            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.IEEE_300, "BASIC"), 10.0, 1),
+            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.IEEE_300, "STANDARD"), 15.0, 1),
+            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.IEEE_300, "STANDARD_REACTIVE_LIMITS_NOT_USED"), 12.0, 1),
+            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.REAL_GRID, "BASIC"), 100.0, 1),
+            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.REAL_GRID, "STANDARD"), 150.0, 1),
+            BenchmarkTestUtils.mockRunResult(benchName, params(Constants.REAL_GRID, "STANDARD_REACTIVE_LIMITS_NOT_USED"), 120.0, 1)
         );
     }
 }

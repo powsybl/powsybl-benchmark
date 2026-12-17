@@ -34,6 +34,11 @@ public class TimeSeriesNodePrintMarkdownExporterTest extends AbstractMarkdownSer
     }
 
     @Override
+    protected List<String> getResourceWithBaselineAndColorsPaths() {
+        return List.of("/timeseries-node-printing-report-with-baseline-and-colors.md");
+    }
+
+    @Override
     protected List<RunResult> buildResults() {
         String benchName = getBenchClass() + ".print";
 

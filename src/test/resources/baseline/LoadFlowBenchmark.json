@@ -2,7 +2,7 @@
   "benchmarkClass": "LoadFlowBenchmark",
   "powsyblCoreVersion": "7.2.1",
   "openLoadFlowVersion": "2.2.1",
-  "datetime": "2026-10-15T08:19:00.477692481",
+  "datetime": "2026-115T08:19:00.477692481",
   "results": [
     {
       "benchmarkName": "LoadFlowBenchmark.benchmarkLoadFlow",
@@ -12,7 +12,7 @@
       },
       "mode": "AverageTime",
       "score": 8.0,
-      "scoreError": 0.1,
+      "scoreError": 1,
       "scoreUnit": "ms/op"
     },
     {
@@ -23,7 +23,7 @@
       },
       "mode": "AverageTime",
       "score": 20.0,
-      "scoreError": 0.1,
+      "scoreError": 1,
       "scoreUnit": "ms/op"
     },
     {
@@ -34,7 +34,7 @@
       },
       "mode": "AverageTime",
       "score": 12.03,
-      "scoreError": 0.1,
+      "scoreError": 1,
       "scoreUnit": "ms/op"
     },
     {
@@ -45,7 +45,7 @@
       },
       "mode": "AverageTime",
       "score": 125.0,
-      "scoreError": 0.1,
+      "scoreError": 1,
       "scoreUnit": "ms/op"
     },
     {
@@ -56,7 +56,7 @@
       },
       "mode": "AverageTime",
       "score": 120.0,
-      "scoreError": 0.1,
+      "scoreError": 1,
       "scoreUnit": "ms/op"
     },
     {
@@ -67,7 +67,7 @@
       },
       "mode": "AverageTime",
       "score": 100.0,
-      "scoreError": 0.1,
+      "scoreError": 1,
       "scoreUnit": "ms/op"
     }
   ]
