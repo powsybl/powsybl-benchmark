@@ -350,7 +350,7 @@ public abstract class AbstractMarkdownResultsExporter implements ResultsExporter
             String color = switch (getIntervalsRelativeSign(resultScore - resultScoreError, resultScore + resultScoreError, baselineScore - baselineScoreError, baselineScore + baselineScoreError)) {
                 case -1 -> "green"; //result is lower than baseline, meaning it's faster
                 case 0 -> {
-                    if (Math.abs(relativeDifference) > parameters.getResultVariationWarningThreshold()) {
+                    if (Math.abs(relativeDifference) > parameters.getResultVariationWarningThresholdPercent()) {
                         //intervals overlap, but relative difference is high so a warning color is used
                         yield "yellow";
                     } else {
@@ -360,8 +360,10 @@ public abstract class AbstractMarkdownResultsExporter implements ResultsExporter
                 case 1 -> "red"; //result is higher than baseline, meaning it's slower
                 default -> throw new IllegalStateException("Unexpected value");
             };
-            prefix = String.format(" <span style=\"color:%s\">", color);
-            suffix = "</span>";
+            if (!color.isEmpty()) {
+                prefix = String.format("<span style=\"color:%s\">", color);
+                suffix = "</span>";
+            }
         }
         return String.format(" %s(%s%.0f%%)%s", prefix, symbol, relativeDifference, suffix);
     }

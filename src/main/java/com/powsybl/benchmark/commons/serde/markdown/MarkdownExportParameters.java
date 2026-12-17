@@ -13,7 +13,7 @@ package com.powsybl.benchmark.commons.serde.markdown;
 public final class MarkdownExportParameters {
     private boolean useColors = false;
     //TODO the default is set both here and in BenchmarkRunner, should we set it only in one place ?
-    private double resultVariationWarningThreshold = 0.1;
+    private double resultVariationWarningThresholdPercent = 10;
 
     public boolean useColors() {
         return useColors;
@@ -30,25 +30,25 @@ public final class MarkdownExportParameters {
     }
 
     /**
-     * Returns the threshold for warning about results that are within error margins but still have a big relative variations.
+     * Returns the threshold for warning about results that are within error margins but still have a big relative variations (in percent).
      * All variations above this threshold that are within error margins will be highlighted in the exported Markdown tables.
      * If it is outside error margins, another color will be used.
-     * Default is {@code 0.1}
-     * @return the threshold value
+     * Default is {@code 10}%
+     * @return the threshold value (in percent)
      */
-    public double getResultVariationWarningThreshold() {
-        return resultVariationWarningThreshold;
+    public double getResultVariationWarningThresholdPercent() {
+        return resultVariationWarningThresholdPercent;
     }
 
     /**
-     * Sets the threshold for warning about results that are within error margins but still have a big relative variations.
+     * Sets the threshold for warning about results that are within error margins but still have a big relative variations (in percent).
      * All variations above this threshold that are within error margins will be highlighted in the exported Markdown tables.
      * If it is outside error margins, another color will be used.
-     * Default is {@code 0.1}
+     * Default is {@code 10}%
      *
-     * @param resultVariationWarningThreshold the threshold value
+     * @param resultVariationWarningThresholdPercent the threshold value (in percent)
      */
-    public void setResultVariationWarningThreshold(double resultVariationWarningThreshold) {
-        this.resultVariationWarningThreshold = resultVariationWarningThreshold;
+    public void setResultVariationWarningThresholdPercent(double resultVariationWarningThresholdPercent) {
+        this.resultVariationWarningThresholdPercent = resultVariationWarningThresholdPercent;
     }
 }

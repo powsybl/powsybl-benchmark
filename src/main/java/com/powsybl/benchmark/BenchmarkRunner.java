@@ -67,9 +67,9 @@ public final class BenchmarkRunner implements Runnable {
     @CommandLine.Option(names = {"--colors, -c"}, description = "Use colors in the exported Markdown tables", defaultValue = "false")
     private boolean useColors = false;
 
-    @CommandLine.Option(names = "--result-variation-warning-threshold",
-        description = "Threshold for warning about results that are within error margins but still have a big relative variations", defaultValue = "0.1")
-    private double resultVariationWarningThreshold = 0.1;
+    @CommandLine.Option(names = {"--result-variation-warning-threshold-percent", "-W"},
+        description = "Threshold for warning about results that are within error margins but still have a big relative variations (in percent)", defaultValue = "10")
+    private double resultVariationWarningThreshold = 10;
 
     @CommandLine.Option(names = {"--list", "-l"}, description = "List benchmarks that would be run by the command, but do not run them", defaultValue = "false")
     private boolean listBenchmarks = false;
@@ -394,7 +394,7 @@ public final class BenchmarkRunner implements Runnable {
     private MarkdownExportParameters createMarkdownExportParameters() {
         MarkdownExportParameters parameters = new MarkdownExportParameters();
         parameters.setUseColors(useColors);
-        parameters.setResultVariationWarningThreshold(resultVariationWarningThreshold);
+        parameters.setResultVariationWarningThresholdPercent(resultVariationWarningThreshold);
         return parameters;
     }
 }
