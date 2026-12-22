@@ -32,8 +32,11 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * Two SSH difference models of a network: A changes 15% of the loads and of the generators, and B undoes A.
@@ -65,14 +68,25 @@ public class CgmesDifference {
         baseId = sender.getExtension(CgmesMetadataModels.class)
             .getModelForSubset(CgmesSubset.STEADY_STATE_HYPOTHESIS).orElseThrow().getId();
         differenceAId = "urn:uuid:" + UUID.randomUUID();
+        List<Load> loads = sender.getLoadStream().toList();
+        List<Load> changedLoads = loads.subList(0, changedCount(loads.size()));
+        List<Generator> generators = sender.getGeneratorStream().toList();
+        List<Generator> changedGenerators = generators.subList(0, changedCount(generators.size()));
+        Map<Load, Double> p0Before = changedLoads.stream().collect(Collectors.toMap(Function.identity(), Load::getP0));
+        Map<Generator, Double> targetPBefore = changedGenerators.stream()
+            .collect(Collectors.toMap(Function.identity(), Generator::getTargetP));
 
-        // Each difference is written just after its change, because the export reads the new values from the sender
-        differenceAEvents = recordChange(1.0);
+        // Each difference is written just after its change, because the export reads the new values from the sender.
+        // B sets the values before A again, because x + 1 - 1 is not always x in floating point.
+        differenceAEvents = recordChange(() -> change(changedLoads, changedGenerators));
         differenceA = toDataSource(differenceAEvents, differenceAId, baseId);
-        differenceB = toDataSource(recordChange(-1.0), baseId, differenceAId);
+        differenceB = toDataSource(recordChange(() -> {
+            p0Before.forEach(Load::setP0);
+            targetPBefore.forEach(Generator::setTargetP);
+        }), baseId, differenceAId);
 
         // The sender gets the values of A again, because write exports A
-        change(sender, 1.0);
+        change(changedLoads, changedGenerators);
     }
 
     /**
@@ -98,20 +112,17 @@ public class CgmesDifference {
     /**
      * Changes the sender and returns the recorded events, which are the input of the difference export.
      */
-    private List<NetworkEvent> recordChange(double delta) {
+    private List<NetworkEvent> recordChange(Runnable change) {
         NetworkEventRecorder recorder = new NetworkEventRecorder();
         sender.addListener(recorder);
-        change(sender, delta);
+        change.run();
         sender.removeListener(recorder);
         return List.copyOf(recorder.getEvents());
     }
 
-    private static void change(Network network, double delta) {
-        List<Load> loads = network.getLoadStream().toList();
-        loads.subList(0, changedCount(loads.size())).forEach(load -> load.setP0(load.getP0() + delta));
-        List<Generator> generators = network.getGeneratorStream().toList();
-        generators.subList(0, changedCount(generators.size()))
-            .forEach(generator -> generator.setTargetP(generator.getTargetP() + delta));
+    private static void change(List<Load> loads, List<Generator> generators) {
+        loads.forEach(load -> load.setP0(load.getP0() + 1.0));
+        generators.forEach(generator -> generator.setTargetP(generator.getTargetP() + 1.0));
     }
 
     private static int changedCount(int size) {
