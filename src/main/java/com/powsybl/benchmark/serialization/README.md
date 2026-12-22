@@ -19,7 +19,7 @@ Network serialization benchmark has been done with RTE 6515 buses network and th
 [ENTSOE RealGrid network v3.0.3](https://www.entsoe.eu/Documents/CIM_documents/Grid_Model_CIM/CGMES_ConformityAssessmentScheme_TestConfigurations_v3-0-3.zip).
 The results presented here are the average time per operation, given in ms/op.
 
-The format `CGMES_DIFF` measures an SSH difference model (IEC 61970-552). Its column shows — until its values come from the same machine as the other columns.
+The CGMES difference column measures an SSH difference model (IEC 61970-552).
 The network is written to CGMES and read again.
 A difference A changes 15% of the loads (`p0`) and 15% of the generators (`targetP`), and a difference B undoes A.
 - Deserialization: `network.update` with A and with B in turn (read, check and apply of the difference). It is an update of a loaded network, not a full import.

@@ -49,18 +49,20 @@ class NetworkSerializationBenchmarkReportMarkdownSerializerTest extends Abstract
         String streamSerialization = benchClass + ".benchmark2NetworkStreamSerialization";
         String fileSerialization = benchClass + ".benchmark3NetworkFileSerialization";
         String copy = benchClass + ".benchmark4NetworkCopy";
+        String cgmesDiffDeserialization = deserialization + "CgmesDifference";
+        String cgmesDiffFileSerialization = fileSerialization + "CgmesDifference";
 
         Map<String, String> xiidmFormat1 = params("firstNetwork", "XIIDM");
         Map<String, String> jiidmFormat1 = params("firstNetwork", "JIIDM");
         Map<String, String> biidmFormat1 = params("firstNetwork", "BIIDM");
         Map<String, String> cgmesFormat1 = params("firstNetwork", "CGMES");
-        Map<String, String> cgmesDiffFormat1 = params("firstNetwork", "CGMES_DIFF");
+        Map<String, String> cgmesDiff1 = Map.of("networkName", "firstNetwork");
 
         Map<String, String> xiidmFormat2 = params("secondNetwork", "XIIDM");
         Map<String, String> jiidmFormat2 = params("secondNetwork", "JIIDM");
         Map<String, String> biidmFormat2 = params("secondNetwork", "BIIDM");
         Map<String, String> cgmesFormat2 = params("secondNetwork", "CGMES");
-        Map<String, String> cgmesDiffFormat2 = params("secondNetwork", "CGMES_DIFF");
+        Map<String, String> cgmesDiff2 = Map.of("networkName", "secondNetwork");
 
         return List.of(
             // Deserialization
@@ -68,7 +70,7 @@ class NetworkSerializationBenchmarkReportMarkdownSerializerTest extends Abstract
             BenchmarkTestUtils.mockRunResult(deserialization, jiidmFormat1, 2.0),
             BenchmarkTestUtils.mockRunResult(deserialization, biidmFormat1, 3.0),
             BenchmarkTestUtils.mockRunResult(deserialization, cgmesFormat1, 4.0),
-            BenchmarkTestUtils.mockRunResult(deserialization, cgmesDiffFormat1, 0.5),
+            BenchmarkTestUtils.mockRunResult(cgmesDiffDeserialization, cgmesDiff1, 0.5),
 
             // Stream Serialization
             BenchmarkTestUtils.mockRunResult(streamSerialization, xiidmFormat1, 2.137),
@@ -81,7 +83,7 @@ class NetworkSerializationBenchmarkReportMarkdownSerializerTest extends Abstract
             BenchmarkTestUtils.mockRunResult(fileSerialization, jiidmFormat1, 2.0002),
             BenchmarkTestUtils.mockRunResult(fileSerialization, biidmFormat1, 1.078),
             BenchmarkTestUtils.mockRunResult(fileSerialization, cgmesFormat1, 5.12),
-            BenchmarkTestUtils.mockRunResult(fileSerialization, cgmesDiffFormat1, 0.25),
+            BenchmarkTestUtils.mockRunResult(cgmesDiffFileSerialization, cgmesDiff1, 0.25),
 
             // Copy
             BenchmarkTestUtils.mockRunResult(copy, xiidmFormat1, 4.0),
@@ -93,7 +95,7 @@ class NetworkSerializationBenchmarkReportMarkdownSerializerTest extends Abstract
             BenchmarkTestUtils.mockRunResult(deserialization, jiidmFormat2, 4.0),
             BenchmarkTestUtils.mockRunResult(deserialization, biidmFormat2, 1.7),
             BenchmarkTestUtils.mockRunResult(deserialization, cgmesFormat2, 5.5),
-            BenchmarkTestUtils.mockRunResult(deserialization, cgmesDiffFormat2, 0.75)
+            BenchmarkTestUtils.mockRunResult(cgmesDiffDeserialization, cgmesDiff2, 0.75)
         );
     }
 }

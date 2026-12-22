@@ -51,8 +51,8 @@ public class CgmesDifference {
     private final String baseId;
     private final String differenceAId;
     private final List<NetworkEvent> differenceAEvents;
-    private final byte[] differenceA;
-    private final byte[] differenceB;
+    private final MemDataSource differenceA;
+    private final MemDataSource differenceB;
     private boolean differenceAApplied;
 
     /**
@@ -66,21 +66,20 @@ public class CgmesDifference {
             .getModelForSubset(CgmesSubset.STEADY_STATE_HYPOTHESIS).orElseThrow().getId();
         differenceAId = "urn:uuid:" + UUID.randomUUID();
 
-        // The export of A needs the sender after A, so B is written first
+        // Each difference is written just after its change, because the export reads the new values from the sender
         differenceAEvents = recordChange(1.0);
-        List<NetworkEvent> differenceBEvents = recordChange(-1.0);
-        differenceB = toBytes(differenceBEvents, baseId, differenceAId);
+        differenceA = toDataSource(differenceAEvents, differenceAId, baseId);
+        differenceB = toDataSource(recordChange(-1.0), baseId, differenceAId);
+
+        // The sender gets the values of A again, because write exports A
         change(sender, 1.0);
-        differenceA = toBytes(differenceAEvents, differenceAId, baseId);
     }
 
     /**
      * Updates the receiver with A, or with B if the receiver has A.
      */
     public Network update() {
-        MemDataSource dataSource = new MemDataSource();
-        dataSource.putData(DIFFERENCE_FILE, differenceAApplied ? differenceB : differenceA);
-        receiver.update(dataSource);
+        receiver.update(differenceAApplied ? differenceB : differenceA);
         differenceAApplied = !differenceAApplied;
         return receiver;
     }
@@ -96,6 +95,9 @@ public class CgmesDifference {
         }
     }
 
+    /**
+     * Changes the sender and returns the recorded events, which are the input of the difference export.
+     */
     private List<NetworkEvent> recordChange(double delta) {
         NetworkEventRecorder recorder = new NetworkEventRecorder();
         sender.addListener(recorder);
@@ -116,10 +118,12 @@ public class CgmesDifference {
         return (int) Math.round(size * CHANGED_FRACTION);
     }
 
-    private byte[] toBytes(List<NetworkEvent> events, String id, String supersedes) {
+    private MemDataSource toDataSource(List<NetworkEvent> events, String id, String supersedes) {
         ByteArrayOutputStream os = new ByteArrayOutputStream();
         write(events, id, supersedes, os);
-        return os.toByteArray();
+        MemDataSource dataSource = new MemDataSource();
+        dataSource.putData(DIFFERENCE_FILE, os.toByteArray());
+        return dataSource;
     }
 
     private void write(List<NetworkEvent> events, String id, String supersedes, OutputStream os) {

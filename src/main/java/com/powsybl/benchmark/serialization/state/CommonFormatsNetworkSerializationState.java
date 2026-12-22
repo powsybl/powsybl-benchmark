@@ -14,12 +14,8 @@ import org.openjdk.jmh.annotations.Param;
  */
 public class CommonFormatsNetworkSerializationState extends AbstractNetworkSerializationState {
 
-    public static final String CGMES_DIFF = "CGMES_DIFF";
-
-    @Param({"XIIDM", "JIIDM", "BIIDM", "CGMES", CGMES_DIFF})
+    @Param({"XIIDM", "JIIDM", "BIIDM", "CGMES"})
     private String format;
-
-    private CgmesDifference cgmesDifference;
 
     @Override
     public void setupSpecificData() {
@@ -30,31 +26,20 @@ public class CommonFormatsNetworkSerializationState extends AbstractNetworkSeria
         return format;
     }
 
-    /**
-     * The SSH difference models of the network, only for the format CGMES_DIFF.
-     */
-    public CgmesDifference getCgmesDifference() {
-        return cgmesDifference;
-    }
-
     @Override
     protected void writeTmpFile() {
         setFilePath(getTmpDir().resolve(getTmpDirPath()));
-        if (CGMES_DIFF.equals(getFormat())) {
-            cgmesDifference = new CgmesDifference(getNetwork(), getProperties(), getFilePath());
-        } else {
-            getNetwork().write(
-                getFormat(),
-                "CGMES".equals(getFormat()) ? getProperties() : null,
-                getFilePath()
-            );
-        }
+        getNetwork().write(
+            getFormat(),
+            "CGMES".equals(getFormat()) ? getProperties() : null,
+            getFilePath()
+        );
     }
 
     private String getTmpDirPath() {
         return String.format("network.%s%s",
             getFormat().toLowerCase(),
-            getFormat().startsWith("CGMES") ? ".zip" : ""
+            "CGMES".equals(getFormat()) ? ".zip" : ""
         );
     }
 }
