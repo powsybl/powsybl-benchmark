@@ -15,6 +15,7 @@ import com.powsybl.benchmark.commons.serde.ResultsExporter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -24,6 +25,7 @@ import java.util.stream.Collectors;
 public class NetworkSerializationMarkdownResultsExporter extends AbstractMarkdownResultsExporter {
 
     private static final List<String> BENCHMARKS_CLASSES = List.of("NetworkSerializationBenchmark");
+    private static final String CGMES_DIFFERENCE_COLUMN = "CGMES difference";
     private static final Map<String, String> FORMAT_COLUMN_NAMES = Map.of(
         "XIIDM", "XML (XIIDM)",
         "JIIDM", "JSON (JIIDM)",
@@ -46,8 +48,9 @@ public class NetworkSerializationMarkdownResultsExporter extends AbstractMarkdow
         for (BenchmarkResult result : results) {
             line.put(getPrettyColumnName(result), getFormattedScore(result));
         }
-        //missing CGMES case
+        //missing CGMES cases
         line.putIfAbsent("CGMES", "—");
+        line.putIfAbsent(CGMES_DIFFERENCE_COLUMN, "—");
         return line;
     }
 
@@ -58,6 +61,12 @@ public class NetworkSerializationMarkdownResultsExporter extends AbstractMarkdow
             lineScores.put(getPrettyColumnName(result), result.score());
         }
         return lineScores;
+    }
+
+    @Override
+    protected Function<BenchmarkResult, String> getLineSorter() {
+        // the CGMES difference benchmarks are on the same lines as the other formats
+        return result -> getPrettyOperationName(result.benchmarkName());
     }
 
     @Override
@@ -84,17 +93,17 @@ public class NetworkSerializationMarkdownResultsExporter extends AbstractMarkdow
     private String getPrettyOperationName(String fullOperationName) {
         String shortName = fullOperationName.substring(fullOperationName.lastIndexOf('.') + 1);
         return switch (shortName) {
-            case "benchmark1NetworkDeserialization" -> "Deserialization";
+            case "benchmark1NetworkDeserialization", "benchmark1NetworkDeserializationCgmesDifference" -> "Deserialization";
             case "benchmark2NetworkStreamSerialization" -> "Stream Serialization";
-            case "benchmark3NetworkFileSerialization" -> "File Serialization";
+            case "benchmark3NetworkFileSerialization", "benchmark3NetworkFileSerializationCgmesDifference" -> "File Serialization";
             case "benchmark4NetworkCopy" -> "Copy";
             default -> shortName;
         };
     }
 
     private String getPrettyColumnName(BenchmarkResult benchmarkResult) {
-        return FORMAT_COLUMN_NAMES.getOrDefault(
-            benchmarkResult.parameters().get("format"),
-            benchmarkResult.parameters().get("format"));
+        String format = benchmarkResult.parameters().get("format");
+        // the CGMES difference benchmarks have no format parameter
+        return format == null ? CGMES_DIFFERENCE_COLUMN : FORMAT_COLUMN_NAMES.getOrDefault(format, format);
     }
 }

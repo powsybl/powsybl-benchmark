@@ -8,6 +8,7 @@
 package com.powsybl.benchmark.serialization;
 
 import com.powsybl.benchmark.commons.FullBenchmark;
+import com.powsybl.benchmark.serialization.state.CgmesDifferenceSerializationState;
 import com.powsybl.benchmark.serialization.state.CommonFormatsNetworkSerializationState;
 import com.powsybl.benchmark.serialization.state.IidmSerializationState;
 import com.powsybl.iidm.network.Network;
@@ -44,6 +45,11 @@ public class NetworkSerializationBenchmark {
     }
 
     @Benchmark
+    public void benchmark1NetworkDeserializationCgmesDifference(Blackhole blackhole, CgmesDifferenceSerializationState serializationState) {
+        blackhole.consume(serializationState.getCgmesDifference().update());
+    }
+
+    @Benchmark
     public void benchmark2NetworkStreamSerialization(Blackhole blackhole, IidmSerializationState serializationState) throws IOException {
         try (OutputStream os = OutputStream.nullOutputStream()) {
             NetworkSerDe.write(serializationState.getNetwork(), serializationState.getExportOptions(), os);
@@ -55,6 +61,13 @@ public class NetworkSerializationBenchmark {
     public void benchmark3NetworkFileSerialization(Blackhole blackhole, CommonFormatsNetworkSerializationState serializationState) {
         Path path = serializationState.getOutputPath();
         serializationState.getNetwork().write(serializationState.getFormat(), serializationState.getProperties(), path);
+        blackhole.consume(path);
+    }
+
+    @Benchmark
+    public void benchmark3NetworkFileSerializationCgmesDifference(Blackhole blackhole, CgmesDifferenceSerializationState serializationState) {
+        Path path = serializationState.getOutputPath();
+        serializationState.getCgmesDifference().write(path);
         blackhole.consume(path);
     }
 
