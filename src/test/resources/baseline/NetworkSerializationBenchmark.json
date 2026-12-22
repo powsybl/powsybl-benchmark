@@ -53,6 +53,15 @@
     "scoreError" : 0.1,
     "scoreUnit" : "ms/op"
   }, {
+    "benchmarkName" : "NetworkSerializationBenchmark.benchmark1NetworkDeserializationCgmesEqDifference",
+    "parameters" : {
+      "networkName" : "firstNetwork"
+    },
+    "mode" : "AverageTime",
+    "score" : 0.3,
+    "scoreError" : 0.1,
+    "scoreUnit" : "ms/op"
+  }, {
     "benchmarkName" : "NetworkSerializationBenchmark.benchmark2NetworkStreamSerialization",
     "parameters" : {
       "format" : "XIIDM",
@@ -124,6 +133,15 @@
     "scoreUnit" : "ms/op"
   }, {
     "benchmarkName" : "NetworkSerializationBenchmark.benchmark3NetworkFileSerializationCgmesDifference",
+    "parameters" : {
+      "networkName" : "firstNetwork"
+    },
+    "mode" : "AverageTime",
+    "score" : 0.25,
+    "scoreError" : 0.1,
+    "scoreUnit" : "ms/op"
+  }, {
+    "benchmarkName" : "NetworkSerializationBenchmark.benchmark3NetworkFileSerializationCgmesEqDifference",
     "parameters" : {
       "networkName" : "firstNetwork"
     },
@@ -208,6 +226,15 @@
     },
     "mode" : "AverageTime",
     "score" : 0.6,
+    "scoreError" : 0.1,
+    "scoreUnit" : "ms/op"
+  }, {
+    "benchmarkName" : "NetworkSerializationBenchmark.benchmark1NetworkDeserializationCgmesEqDifference",
+    "parameters" : {
+      "networkName" : "secondNetwork"
+    },
+    "mode" : "AverageTime",
+    "score" : 0.5,
     "scoreError" : 0.1,
     "scoreUnit" : "ms/op"
   } ]

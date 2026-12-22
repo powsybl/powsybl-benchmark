@@ -51,6 +51,8 @@ class NetworkSerializationBenchmarkReportMarkdownSerializerTest extends Abstract
         String copy = benchClass + ".benchmark4NetworkCopy";
         String cgmesDiffDeserialization = deserialization + "CgmesDifference";
         String cgmesDiffFileSerialization = fileSerialization + "CgmesDifference";
+        String cgmesEqDiffDeserialization = deserialization + "CgmesEqDifference";
+        String cgmesEqDiffFileSerialization = fileSerialization + "CgmesEqDifference";
 
         Map<String, String> xiidmFormat1 = params("firstNetwork", "XIIDM");
         Map<String, String> jiidmFormat1 = params("firstNetwork", "JIIDM");
@@ -71,6 +73,7 @@ class NetworkSerializationBenchmarkReportMarkdownSerializerTest extends Abstract
             BenchmarkTestUtils.mockRunResult(deserialization, biidmFormat1, 3.0),
             BenchmarkTestUtils.mockRunResult(deserialization, cgmesFormat1, 4.0),
             BenchmarkTestUtils.mockRunResult(cgmesDiffDeserialization, cgmesDiff1, 0.5),
+            BenchmarkTestUtils.mockRunResult(cgmesEqDiffDeserialization, cgmesDiff1, 0.3),
 
             // Stream Serialization
             BenchmarkTestUtils.mockRunResult(streamSerialization, xiidmFormat1, 2.137),
@@ -84,6 +87,7 @@ class NetworkSerializationBenchmarkReportMarkdownSerializerTest extends Abstract
             BenchmarkTestUtils.mockRunResult(fileSerialization, biidmFormat1, 1.078),
             BenchmarkTestUtils.mockRunResult(fileSerialization, cgmesFormat1, 5.12),
             BenchmarkTestUtils.mockRunResult(cgmesDiffFileSerialization, cgmesDiff1, 0.25),
+            BenchmarkTestUtils.mockRunResult(cgmesEqDiffFileSerialization, cgmesDiff1, 0.2),
 
             // Copy
             BenchmarkTestUtils.mockRunResult(copy, xiidmFormat1, 4.0),
@@ -95,7 +99,8 @@ class NetworkSerializationBenchmarkReportMarkdownSerializerTest extends Abstract
             BenchmarkTestUtils.mockRunResult(deserialization, jiidmFormat2, 4.0),
             BenchmarkTestUtils.mockRunResult(deserialization, biidmFormat2, 1.7),
             BenchmarkTestUtils.mockRunResult(deserialization, cgmesFormat2, 5.5),
-            BenchmarkTestUtils.mockRunResult(cgmesDiffDeserialization, cgmesDiff2, 0.75)
+            BenchmarkTestUtils.mockRunResult(cgmesDiffDeserialization, cgmesDiff2, 0.75),
+            BenchmarkTestUtils.mockRunResult(cgmesEqDiffDeserialization, cgmesDiff2, 0.45)
         );
     }
 }

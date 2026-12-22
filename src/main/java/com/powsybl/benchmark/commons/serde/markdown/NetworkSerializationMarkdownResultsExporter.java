@@ -26,6 +26,7 @@ public class NetworkSerializationMarkdownResultsExporter extends AbstractMarkdow
 
     private static final List<String> BENCHMARKS_CLASSES = List.of("NetworkSerializationBenchmark");
     private static final String CGMES_DIFFERENCE_COLUMN = "CGMES difference";
+    private static final String CGMES_EQ_DIFFERENCE_COLUMN = "CGMES EQ difference";
     private static final Map<String, String> FORMAT_COLUMN_NAMES = Map.of(
         "XIIDM", "XML (XIIDM)",
         "JIIDM", "JSON (JIIDM)",
@@ -51,6 +52,7 @@ public class NetworkSerializationMarkdownResultsExporter extends AbstractMarkdow
         //missing CGMES cases
         line.putIfAbsent("CGMES", "—");
         line.putIfAbsent(CGMES_DIFFERENCE_COLUMN, "—");
+        line.putIfAbsent(CGMES_EQ_DIFFERENCE_COLUMN, "—");
         return line;
     }
 
@@ -93,9 +95,11 @@ public class NetworkSerializationMarkdownResultsExporter extends AbstractMarkdow
     private String getPrettyOperationName(String fullOperationName) {
         String shortName = fullOperationName.substring(fullOperationName.lastIndexOf('.') + 1);
         return switch (shortName) {
-            case "benchmark1NetworkDeserialization", "benchmark1NetworkDeserializationCgmesDifference" -> "Deserialization";
+            case "benchmark1NetworkDeserialization", "benchmark1NetworkDeserializationCgmesDifference",
+                 "benchmark1NetworkDeserializationCgmesEqDifference" -> "Deserialization";
             case "benchmark2NetworkStreamSerialization" -> "Stream Serialization";
-            case "benchmark3NetworkFileSerialization", "benchmark3NetworkFileSerializationCgmesDifference" -> "File Serialization";
+            case "benchmark3NetworkFileSerialization", "benchmark3NetworkFileSerializationCgmesDifference",
+                 "benchmark3NetworkFileSerializationCgmesEqDifference" -> "File Serialization";
             case "benchmark4NetworkCopy" -> "Copy";
             default -> shortName;
         };
@@ -103,7 +107,15 @@ public class NetworkSerializationMarkdownResultsExporter extends AbstractMarkdow
 
     private String getPrettyColumnName(BenchmarkResult benchmarkResult) {
         String format = benchmarkResult.parameters().get("format");
+        String column;
         // the CGMES difference benchmarks have no format parameter
-        return format == null ? CGMES_DIFFERENCE_COLUMN : FORMAT_COLUMN_NAMES.getOrDefault(format, format);
+        if (format != null) {
+            column = FORMAT_COLUMN_NAMES.getOrDefault(format, format);
+        } else if (benchmarkResult.benchmarkName().endsWith("CgmesEqDifference")) {
+            column = CGMES_EQ_DIFFERENCE_COLUMN;
+        } else {
+            column = CGMES_DIFFERENCE_COLUMN;
+        }
+        return column;
     }
 }
